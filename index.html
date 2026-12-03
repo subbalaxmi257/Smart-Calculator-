@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8085 SmartCalc | Virtual Microprocessor Lab</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d35;--panel2:#1b2845;--text:#edf4ff;--muted:#9aaccb;--cyan:#45e0f5;--purple:#a78bfa;--green:#69f0ae;--orange:#ffbf69;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#202c55 0,transparent 35%),linear-gradient(135deg,#080d1b,#10182c 60%,#1a1233);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{padding:26px 5vw 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid #ffffff16}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#0b1020;font-weight:900;font-size:20px;box-shadow:0 8px 30px #45e0f544}
+h1{font-size:clamp(23px,4vw,34px);margin:0;letter-spacing:-.8px}.subtitle{color:var(--muted);margin:5px 0 0;font-size:13px}.chip{border:1px solid #45e0f555;background:#45e0f511;color:var(--cyan);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700}
+main{max-width:1250px;margin:auto;padding:28px 5vw 50px}.intro{margin-bottom:22px}.intro h2{font-size:22px;margin:0 0 7px}.intro p{color:var(--muted);line-height:1.6;margin:0;max-width:780px}
+.layout{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1.1fr);gap:20px}.card{background:linear-gradient(160deg,#17223cdd,#10182beF);border:1px solid #a9c3ff20;border-radius:22px;padding:22px;box-shadow:0 18px 55px #0003}.card h3{margin:0 0 17px;font-size:17px}.display{background:#070d19;border:1px solid #45e0f533;border-radius:17px;padding:18px;margin-bottom:15px}.display-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.big-number{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:1px;margin:15px 0 7px;overflow-wrap:anywhere}.hexline{font-family:Consolas,monospace;color:var(--cyan);font-size:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input,.field select{width:100%;padding:12px;border-radius:11px;border:1px solid #ffffff20;background:#0c1426;color:var(--text);font-size:15px;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.key{padding:13px 5px;border-radius:12px;border:1px solid #ffffff15;background:#202d4b;color:var(--text);font-size:16px;font-weight:800;cursor:pointer;transition:.15s}.key:hover{transform:translateY(-2px);border-color:var(--cyan)}.key.op{background:#332b59;color:#d9ccff}.key.go{background:linear-gradient(120deg,#30d8e9,#8d7bff);color:#09101f;border:0}.key.clear{color:#ff9ba9;background:#472738}.actions{display:flex;gap:10px;margin-top:12px}.actions button{flex:1;padding:12px;border-radius:12px;border:1px solid #ffffff20;background:#1b2845;color:var(--text);font-weight:700;cursor:pointer}.actions button.primary{background:var(--green);color:#081b18;border:0}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{padding:12px;background:#0b1325;border:1px solid #ffffff12;border-radius:13px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:17px;margin-top:5px}.flag{color:var(--orange)}.registers{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}.reg{background:#0b1325;border:1px solid #ffffff15;border-radius:12px;padding:12px 8px;text-align:center}.reg small{display:block;color:var(--muted);font-size:11px}.reg b{display:block;font-family:Consolas,monospace;color:var(--cyan);font-size:19px;margin-top:5px}
+.codebox{background:#080e1a;border:1px solid #ffffff17;border-radius:13px;padding:14px;font:12px/1.7 Consolas,monospace;white-space:pre-wrap;overflow:auto;color:#dce8ff;min-height:190px}.codebox .active{display:block;background:#28475a;border-left:3px solid var(--cyan);padding-left:8px;margin-left:-8px;color:white}.status{margin-top:13px;padding:12px 14px;border-radius:12px;background:#0b1325;color:var(--muted);font-size:13px;line-height:1.5}.history{margin-top:20px}.history-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff12;font-size:13px}.history-row span:last-child{font-family:Consolas,monospace;color:var(--green)}.bottom{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7}.bottom strong{color:var(--text)}footer{text-align:center;padding:20px;color:#8294b7;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.card{padding:17px}.registers{grid-template-columns:repeat(4,1fr)}}@media(max-width:420px){.fields{grid-template-columns:1fr 1fr}.registers{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">85</div><div><h1>8085 <span style="color:var(--cyan)">SmartCalc</span></h1><p class="subtitle">VIRTUAL MICROPROCESSOR LAB · MINI PROJECT</p></div></div><div class="chip">● 8085 LEARNING MODE</div></header>
+<main>
+<section class="intro"><h2>Calculate. Execute. Understand.</h2><p>Explore 8-bit arithmetic with a calculator interface and a simplified 8085 execution trace. Enter decimal values from 0 to 255, choose an operation, then execute it. Use the matching assembly program in GNUSim8085 to verify the real processor result.</p></section>
+<div class="layout">
+<section class="card">
+<h3>01 / Arithmetic console</h3>
+<div class="display"><div class="display-top"><span>RESULT REGISTER</span><span id="operationLabel">READY</span></div><div class="big-number" id="result">0</div><div class="hexline" id="hexResult">HEX: 00H · HIGH: 00H</div></div>
+<div class="fields">
+<div class="field"><label for="numA">OPERAND A (0–255)</label><input id="numA" type="number" min="0" max="255" value="25"></div>
+<div class="field"><label for="numB">OPERAND B (0–255)</label><input id="numB" type="number" min="0" max="255" value="7"></div>
+<div class="field" style="grid-column:1/-1"><label for="operation">OPERATION</label><select id="operation"><option value="ADD">Addition (A + B)</option><option value="SUB">Subtraction (A − B)</option><option value="MUL">Multiplication (A × B)</option><option value="DIV">Division (A ÷ B)</option></select></div>
+</div>
+<div class="pad">
+<button class="key" data-a="7">7</button><button class="key" data-a="8">8</button><button class="key" data-a="9">9</button><button class="key op" data-op="ADD">A+B</button>
+<button class="key" data-a="4">4</button><button class="key" data-a="5">5</button><button class="key" data-a="6">6</button><button class="key op" data-op="SUB">A−B</button>
+<button class="key" data-a="1">1</button><button class="key" data-a="2">2</button><button class="key" data-a="3">3</button><button class="key op" data-op="MUL">A×B</button>
+<button class="key clear" id="clear">AC</button><button class="key" data-a="0">0</button><button class="key" id="swap">A↔B</button><button class="key op" data-op="DIV">A÷B</button>
+</div>
+<div class="actions"><button id="demo">Load demo</button><button class="primary" id="execute">▶ Execute</button></div>
+<p class="note">Inputs are unsigned 8-bit values. Addition and multiplication can produce results above 255, so the output displays a high byte as well as a low byte. Subtraction shows borrow; division by zero is rejected.</p>
+</section>
+<section class="card">
+<h3>02 / 8085 execution monitor</h3>
+<div class="registers"><div class="reg"><small>ACCUMULATOR A</small><b id="regA">00H</b></div><div class="reg"><small>REGISTER B</small><b id="regB">00H</b></div><div class="reg"><small>REGISTER C</small><b id="regC">00H</b></div><div class="reg"><small>REGISTER D</small><b id="regD">00H</b></div></div>
+<div class="codebox" id="trace">; Select operands and press Execute
+; The instruction trace will appear here.</div>
+<div class="stats"><div class="stat"><span>LOW BYTE</span><strong id="lowByte">00H</strong></div><div class="stat"><span>HIGH BYTE</span><strong id="highByte">00H</strong></div><div class="stat"><span>STATUS / FLAG</span><strong class="flag" id="flags">READY</strong></div></div>
+<div class="status" id="status">Ready. Example: 25 + 7 = 32. Press Execute to view the demonstration trace.</div>
+<div class="history"><h3 style="margin-top:20px">03 / Recent calculations</h3><div id="history"><div class="history-row"><span>No calculations yet</span><span>—</span></div></div></div>
+</section>
+</div>
+<section class="card bottom"><strong>How to verify in GNUSim8085</strong><br>1. Open <b>smartcalc.asm</b> in a text editor and copy the program into GNUSim8085's code editor (or use its supported source-file option).<br>2. Enter the operation code at memory 3000H, operand A at 3001H and operand B at 3002H. Operation codes: 01H addition, 02H subtraction, 03H multiplication, 04H division.<br>3. Assemble/run from address 2000H. Read the result from 3003H (low byte), 3004H (high byte or remainder for division), and 3005H (status). See README for the exact test values and status meanings.<br><br><strong>Learning note:</strong> this web page's trace is an educational illustration, not a real CPU emulator. GNUSim8085 is the environment that executes the assembly instructions.</section>
+</main><footer>8085 SmartCalc · Built for learning microprocessor fundamentals</footer>
+<script>
+const $=id=>document.getElementById(id);
+const hex=n=>Math.max(0,n).toString(16).toUpperCase().padStart(2,'0')+'H';
+let history=[];
+function getInputs(){let a=Number($('numA').value),b=Number($('numB').value),op=$('operation').value;if(!Number.isInteger(a)||a<0||a>255||!Number.isInteger(b)||b<0||b>255)throw Error('Enter whole-number operands between 0 and 255.');return{a,b,op};}
+function run(){
+ let a,b,op;try{({a,b,op}=getInputs())}catch(e){$('status').textContent=e.message;return}
+ if(op==='DIV'&&b===0){$('result').textContent='ERROR';$('hexResult').textContent='DIVISION BY ZERO';$('flags').textContent='ERROR';$('status').textContent='Division by zero is undefined. Choose a non-zero Operand B.';$('trace').textContent='LDA 3002H\\nORA A\\nJZ DIVZERO  ; divisor is zero';$('operationLabel').textContent='DIV / ERROR';return;}
+ let result=0,low=0,high=0,flag='NONE',trace=[],rA=0,rB=a,rC=b,rD=0,desc='';
+ if(op==='ADD'){result=a+b;low=result&255;high=(result>>8)&255;flag=result>255?'CY=1 (carry)':'CY=0';trace=['LDA 3001H   ; A ← operand A','MOV B,A     ; B ← operand A','LDA 3002H   ; A ← operand B','ADD B       ; A ← A + B','STA 3003H   ; save low byte','MVI A,00H','ADC A       ; capture carry','STA 3004H   ; save high byte'];rA=low;rD=high;desc=`${a} + ${b} = ${result}`}
+ else if(op==='SUB'){result=a-b;low=result&255;high=result<0?255:0;flag=result<0?'CY=1 (borrow)':'CY=0';trace=['LDA 3001H   ; load operand A','MOV B,A','LDA 3002H   ; load operand B','MOV C,A','MOV A,B','SUB C       ; A ← A − C','STA 3003H   ; save low byte',result<0?'MVI A,0FFH  ; borrow/high byte':'MVI A,00H   ; no borrow/high byte','STA 3004H'];rA=low;rC=b;rD=high;desc=`${a} − ${b} = ${result}`}
+ else if(op==='MUL'){result=a*b;low=result&255;high=(result>>8)&255;flag='REPEATED ADD';trace=['; Repeated-addition method','LDA 3001H   ; multiplicand','MOV B,A','LDA 3002H   ; multiplier','MOV C,A','MVI D,00H   ; high byte','MVI E,00H   ; low byte','MUL_LOOP: MOV A,C','ORA A','JZ MUL_DONE','MOV A,E','ADD B','MOV E,A','JNC NO_CARRY','INR D','NO_CARRY: DCR C','JMP MUL_LOOP','MUL_DONE: ; D:E = product'];rA=low;rC=b;rD=high;desc=`${a} × ${b} = ${result}`}
+ else{result=Math.floor(a/b);let rem=a%b;low=result;high=rem;flag=`REMAINDER ${rem}`;trace=['LDA 3002H   ; divisor','ORA A','JZ DIVZERO','MOV C,A     ; C ← divisor','LDA 3001H   ; dividend','MVI D,00H   ; quotient','DIV_LOOP: CMP C','JC DIV_DONE','SUB C','INR D','JMP DIV_LOOP','DIV_DONE: STA 3004H ; remainder','MOV A,D','STA 3003H   ; quotient'];rA=low;rC=b;rD=low;desc=`${a} ÷ ${b} = ${result} remainder ${rem}`}
+ $('result').textContent=op==='DIV'?`${low} R ${high}`:result;$('hexResult').textContent=`LOW: ${hex(low)} · HIGH: ${hex(high)}`;$('operationLabel').textContent=op;$('lowByte').textContent=hex(low);$('highByte').textContent=hex(high);$('flags').textContent=flag;$('regA').textContent=hex(rA);$('regB').textContent=hex(rB);$('regC').textContent=hex(rC);$('regD').textContent=hex(rD);$('trace').textContent=trace.join('\\n');$('status').textContent=desc+'. Web trace is illustrative; run the assembly program in GNUSim8085 to verify.';history.unshift({desc,out:op==='DIV'?`${low} R ${high}`:`${result} (${hex(low)} ${high?hex(high):''})`});history=history.slice(0,5);$('history').innerHTML=history.map(x=>`<div class="history-row"><span>${x.desc}</span><span>${x.out}</span></div>`).join('');
+}
+$('execute').addEventListener('click',run);$('operation').addEventListener('change',()=>{$('operationLabel').textContent=$('operation').value+' / READY'});
+document.querySelectorAll('[data-a]').forEach(btn=>btn.addEventListener('click',()=>{$('numA').value=Number($('numA').value+btn.dataset.a)%256}));
+document.querySelectorAll('[data-op]').forEach(btn=>btn.addEventListener('click',()=>{$('operation').value=btn.dataset.op;$('operationLabel').textContent=btn.dataset.op+' / READY'}));
+$('clear').addEventListener('click',()=>{$('numA').value=0;$('numB').value=0;$('result').textContent='0';$('hexResult').textContent='HEX: 00H · HIGH: 00H';$('trace').textContent='; Cleared. Enter operands and press Execute.';$('status').textContent='Ready for a new calculation.';$('flags').textContent='READY'});
+$('swap').addEventListener('click',()=>{let t=$('numA').value;$('numA').value=$('numB').value;$('numB').value=t});
+$('demo').addEventListener('click',()=>{$('numA').value=200;$('numB').value=100;$('operation').value='ADD';run()});
+run();
+</script>
+</body>
+</html>
